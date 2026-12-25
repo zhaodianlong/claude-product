@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>分类管理 — 个人消费记账</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9238de115dd4dc61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pink-50': '#FFF4F6',
+        'pink-100': '#FEE3E8',
+        'pink-200': '#FEC6D2',
+        'pink-300': '#FDA3B7',
+        'pink-400': '#FC7B9D',
+        'pink-500': '#F75588',
+        'pink-600': '#D3316A',
+        'pink-700': '#AC2856',
+        'pink-800': '#861F43',
+        'pink-900': '#631730',
+        'divider': '#F6E4E9',
+        'baseline': '#E9CDD5',
+        'success': '#17875C',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF5E9',
+        'on-success-container': '#4A2B38',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D1',
+        'on-warning-container': '#4A2B38',
+        'danger': '#D93A45',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDE8E9',
+        'on-danger-container': '#4A2B38',
+        'info': '#1F6FC0',
+        'on-info': '#FFFFFF',
+        'info-container': '#E3EEFB',
+        'on-info-container': '#4A2B38',
+        'cat-red': '#DB4241',
+        'cat-red-bg': '#FEE4E1',
+        'cat-blue': '#288DD4',
+        'cat-blue-bg': '#DBEEFE',
+        'cat-green': '#269E5F',
+        'cat-green-bg': '#D5F5DE',
+        'cat-purple': '#7D5EE0',
+        'cat-purple-bg': '#EAE8FE',
+        'cat-orange': '#DC701C',
+        'cat-orange-bg': '#FEE6D7',
+        'cat-cyan': '#1397A3',
+        'cat-cyan-bg': '#D1F3F6',
+        'cat-yellow': '#B38F12',
+        'cat-yellow-bg': '#F7EBCA',
+        'cat-magenta': '#CA4BB5',
+        'cat-magenta-bg': '#FEE1F7',
+        'cat-gray': '#8A9099',
+        'cat-gray-bg': '#EEF0F2',
+        'light-primary': '#FDA3B7',
+        'light-on-primary': '#4A2B38',
+        'light-primary-hover': '#FC7B9D',
+        'light-fab': '#D3316A',
+        'light-on-fab': '#FFFFFF',
+        'light-surface': '#FFF4F6',
+        'light-on-surface': '#4A2B38',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-variant': '#765C68',
+        'light-outline': '#9F8793',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'bottom-safe': '96px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- 顶部胶囊 Toast -->
+  <div id="toast-container" class="fixed top-lg inset-x-0 z-50 flex justify-center pointer-events-none px-lg" aria-live="polite">
+    <div id="toast-pill" hidden class="bg-light-on-surface text-light-surface-card rounded-full px-xl py-sm flex items-center gap-sm pointer-events-auto" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.18);">
+      <span class="material-symbols-outlined text-[18px] text-pink-300" aria-hidden="true">check_circle</span>
+      <span id="toast-text" data-design-text-token="label-md" class="font-label text-label-md">已保存</span>
+    </div>
+  </div>
+
+  <div class="min-h-[884px] max-w-[480px] mx-auto bg-light-surface flex flex-col relative pb-bottom-safe" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 上下文顶部导航栏（返回 + 标题 + 新增按钮） -->
+    <header class="sticky top-0 z-20 bg-light-surface px-lg pt-md pb-sm flex items-center justify-between min-h-[60px]">
+      <div class="flex items-center gap-xs">
+        <a href="#/me" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="返回我的" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-pink-100 active:bg-pink-200 transition-colors duration-state-change">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+          分类管理
+        </h1>
+      </div>
+
+      <button id="btn-add-category" type="button" class="h-10 px-lg rounded-full bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center gap-xs hover:bg-light-primary-hover active:scale-[0.97] disabled:bg-pink-200 disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">新增</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-lg flex flex-col gap-md">
+      <div class="flex items-center justify-between px-xs">
+        <p id="category-limit-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">已使用 14 / 30 个分类</p>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">点击可编辑</span>
+      </div>
+
+      <ul id="categories-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.12);" class="bg-light-surface-card rounded-lg divide-y divide-divider overflow-hidden">
+        <!-- 动态渲染 -->
+      </ul>
+    </main>
+
+    <!-- 全局悬浮按钮「＋」 -->
+    <div class="fixed bottom-20 inset-x-0 z-30 max-w-[480px] mx-auto pointer-events-none flex justify-end px-lg">
+      <a href="#/bills" data-component-id="button-fab" data-component-type="button" data-component-variant="icon" aria-label="记一笔" style="box-shadow: 0 10px 24px rgba(247, 85, 136, 0.35);" class="pointer-events-auto w-14 h-14 rounded-full bg-pink-500 text-light-on-fab inline-flex items-center justify-center hover:bg-pink-600 active:scale-[0.95] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+      </a>
+    </div>
+
+    <!-- 底部固定 3 Tab 导航 -->
+    <nav aria-label="主导航" class="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto bg-light-surface-card border-t border-divider">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="页面导航" class="grid grid-cols-3 h-16 items-center">
+          <a href="#/bills" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs h-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">账单</span>
+          </a>
+          <a href="#/stats" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs h-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">统计</span>
+          </a>
+          <a href="#/me" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-xs h-full text-pink-600">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 新增 / 编辑分类弹层 -->
+  <div id="cat-modal-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 flex items-end justify-center">
+    <div role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" class="w-full max-w-[480px] bg-light-surface-card rounded-t-xl px-lg pt-lg pb-2xl flex flex-col gap-lg max-h-[795px] overflow-y-auto" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+      <div class="flex items-center justify-between">
+        <button id="btn-close-cat-modal" type="button" aria-label="关闭" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-pink-100">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+        <h2 id="cat-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">新增分类</h2>
+        <div class="w-11"></div>
+      </div>
+
+      <!-- 名称输入 -->
+      <div class="flex flex-col gap-xs">
+        <label for="input-cat-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">分类名称（1 到 6 个字）</label>
+        <input id="input-cat-name" type="text" maxlength="6" placeholder="例如：奶茶、健身" class="w-full rounded-md px-lg py-md border border-divider focus:border-pink-500 focus:ring-0 font-title text-title-md text-light-on-surface placeholder:text-light-outline">
+        <p id="cat-name-error" hidden class="font-body text-body-md text-danger px-xs flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+          <span id="cat-name-error-text" data-design-text-token="body-md">分类名称已存在</span>
+        </p>
+      </div>
+
+      <!-- 8 种分类色单行色板（严格按 PRD 3.5.6 顺序） -->
+      <div class="flex flex-col gap-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">图标底色</span>
+        <div id="color-swatch-row" class="grid grid-cols-8 gap-sm px-xs">
+          <!-- 动态渲染 8 色 -->
+        </div>
+      </div>
+
+      <!-- 40 个内置 Emoji 选择宫格 -->
+      <div class="flex flex-col gap-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">选择图标</span>
+        <div id="emoji-grid" class="grid grid-cols-8 gap-xs max-h-44 overflow-y-auto p-xs bg-pink-50 rounded-md">
+          <!-- 动态渲染 -->
+        </div>
+      </div>
+
+      <button id="btn-save-cat" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-12 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-hover active:scale-[0.97] disabled:bg-pink-200 disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-transform duration-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">保 存</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 删除分类确认弹窗 -->
+  <div id="confirm-dialog-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/45 flex items-center justify-center px-xl">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" class="w-full max-w-[340px] bg-light-surface-card rounded-lg p-xl flex flex-col gap-lg" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.18);">
+      <div class="flex items-start gap-md">
+        <span class="material-symbols-outlined text-danger text-[24px] shrink-0 mt-xs" aria-hidden="true">warning</span>
+        <div class="flex flex-col gap-xs">
+          <h3 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">删除分类？</h3>
+          <p id="confirm-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">删除后关联账单将归入「其他」。</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-md">
+        <button id="btn-confirm-cancel" type="button" class="h-11 rounded-full bg-pink-100 text-light-on-surface font-label text-label-md hover:bg-pink-200">
+          <span data-design-text-token="label-md">取消</span>
+        </button>
+        <button id="btn-confirm-ok" type="button" class="h-11 rounded-full bg-danger text-on-danger font-label text-label-md active:scale-[0.97]">
+          <span data-design-text-token="label-md">确认删除</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ledger.v1.data';
+      const COLOR_PALETTE = [
+        { name: '草莓红', color: '#DB4241', dotClass: 'bg-cat-red', bgClass: 'bg-cat-red-bg' },
+        { name: '天空蓝', color: '#288DD4', dotClass: 'bg-cat-blue', bgClass: 'bg-cat-blue-bg' },
+        { name: '薄荷绿', color: '#269E5F', dotClass: 'bg-cat-green', bgClass: 'bg-cat-green-bg' },
+        { name: '鸢尾紫', color: '#7D5EE0', dotClass: 'bg-cat-purple', bgClass: 'bg-cat-purple-bg' },
+        { name: '蜜桃橙', color: '#DC701C', dotClass: 'bg-cat-orange', bgClass: 'bg-cat-orange-bg' },
+        { name: '湖水青', color: '#1397A3', dotClass: 'bg-cat-cyan', bgClass: 'bg-cat-cyan-bg' },
+        { name: '蜂蜜黄', color: '#B38F12', dotClass: 'bg-cat-yellow', bgClass: 'bg-cat-yellow-bg' },
+        { name: '玫紫', color: '#CA4BB5', dotClass: 'bg-cat-magenta', bgClass: 'bg-cat-magenta-bg' }
+      ];
+      const EMOJIS = [
+        '🍜','🥬','🚌','🛒','🏠','💡','📱','💊',
+        '📚','🎮','👗','🎁','🐾','📦','☕','🍰',
+        '🧋','🍕','🍔','🍎','🚗','✈️','🏨','🎬',
+        '🎵','💄','🧴','👟','⚽','🏋️','🩺','🧸',
+        '💐','🎀','💻','🎧','📷','🪴','🧹','🧾'
+      ];
+      const PRESET_CATEGORIES = [
+        { id: 'c_food', name: '餐饮', icon: '🍜', color: '#DB4241', bgClass: 'bg-cat-red-bg', order: 1, preset: true },
+        { id: 'c_grocery', name: '买菜', icon: '🥬', color: '#269E5F', bgClass: 'bg-cat-green-bg', order: 2, preset: true },
+        { id: 'c_transport', name: '交通', icon: '🚌', color: '#288DD4', bgClass: 'bg-cat-blue-bg', order: 3, preset: true },
+        { id: 'c_shopping', name: '购物', icon: '🛒', color: '#CA4BB5', bgClass: 'bg-cat-magenta-bg', order: 4, preset: true },
+        { id: 'c_housing', name: '居住', icon: '🏠', color: '#7D5EE0', bgClass: 'bg-cat-purple-bg', order: 5, preset: true },
+        { id: 'c_utilities', name: '水电燃气', icon: '💡', color: '#B38F12', bgClass: 'bg-cat-yellow-bg', order: 6, preset: true },
+        { id: 'c_telecom', name: '通讯', icon: '📱', color: '#1397A3', bgClass: 'bg-cat-cyan-bg', order: 7, preset: true },
+        { id: 'c_medical', name: '医疗', icon: '💊', color: '#DB4241', bgClass: 'bg-cat-red-bg', order: 8, preset: true },
+        { id: 'c_study', name: '学习', icon: '📚', color: '#288DD4', bgClass: 'bg-cat-blue-bg', order: 9, preset: true },
+        { id: 'c_entertainment', name: '娱乐', icon: '🎮', color: '#DC701C', bgClass: 'bg-cat-orange-bg', order: 10, preset: true },
+        { id: 'c_fashion', name: '服饰美容', icon: '👗', color: '#CA4BB5', bgClass: 'bg-cat-magenta-bg', order: 11, preset: true },
+        { id: 'c_gifts', name: '人情', icon: '🎁', color: '#DC701C', bgClass: 'bg-cat-orange-bg', order: 12, preset: true },
+        { id: 'c_pet', name: '宠物', icon: '🐾', color: '#269E5F', bgClass: 'bg-cat-green-bg', order: 13, preset: true },
+        { id: 'c_other', name: '其他', icon: '📦', color: '#8A9099', bgClass: 'bg-cat-gray-bg', order: 14, preset: true }
+      ];
+
+      function getBgClass(colorHex) {
+        const found = COLOR_PALETTE.find(c => c.color === colorHex);
+        return found ? found.bgClass : 'bg-cat-gray-bg';
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.categories)) return parsed;
+          }
+        } catch (e) {}
+        return { schemaVersion: 1, records: [], categories: PRESET_CATEGORIES.slice(), settings: { lastCategoryId: 'c_food' } };
+      }
+
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      }
+
+      let appData = loadState();
+      let editingCatId = null;
+      let chosenEmoji = '☕';
+      let chosenColor = '#DB4241';
+      let pendingDeleteId = null;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const pill = document.getElementById('toast-pill');
+        document.getElementById('toast-text').textContent = msg;
+        pill.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { pill.hidden = true; }, 2000);
+      }
+
+      function renderList() {
+        const sortable = appData.categories.filter(c => c.id !== 'c_other');
+        const other = appData.categories.find(c => c.id === 'c_other') || PRESET_CATEGORIES[13];
+        const ordered = [...sortable, other];
+        appData.categories = ordered;
+
+        document.getElementById('category-limit-text').textContent = `已使用 ${ordered.length} / 30 个分类`;
+        document.getElementById('btn-add-category').disabled = ordered.length >= 30;
+
+        const ul = document.getElementById('categories-list');
+        ul.innerHTML = '';
+
+        ordered.forEach((cat, idx) => {
+          const isOther = cat.id === 'c_other';
+          const bgClass = cat.bgClass || getBgClass(cat.color);
+          const li = document.createElement('li');
+          li.className = 'px-lg py-sm min-h-[60px] flex items-center justify-between gap-sm';
+
+          const leftBtn = document.createElement('button');
+          leftBtn.type = 'button';
+          leftBtn.className = 'flex items-center gap-md flex-1 min-w-0 text-left py-xs rounded-md hover:bg-pink-50 px-xs transition-colors duration-state-change';
+          leftBtn.innerHTML = `
+            <div class="w-10 h-10 rounded-md ${bgClass} flex items-center justify-center shrink-0 text-xl" aria-hidden="true">${cat.icon}</div>
+            <div class="min-w-0">
+              <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">${cat.name}</div>
+              ${isOther ? '<div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">系统兜底 · 不可删除</div>' : ''}
+            </div>
+          `;
+          leftBtn.addEventListener('click', () => openCatModal(cat));
+          li.appendChild(leftBtn);
+
+          if (!isOther) {
+            const actions = document.createElement('div');
+            actions.className = 'flex items-center shrink-0';
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.ariaLabel = `上移 ${cat.name}`;
+            upBtn.disabled = idx === 0;
+            upBtn.className = 'w-10 h-10 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-pink-100 disabled:opacity-25 disabled:hover:bg-transparent';
+            upBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">arrow_upward</span>';
+            upBtn.addEventListener('click', () => {
+              const temp = sortable[idx - 1];
+              sortable[idx - 1] = sortable[idx];
+              sortable[idx] = temp;
+              appData.categories = [...sortable, other];
+              saveState();
+              renderList();
+            });
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.ariaLabel = `下移 ${cat.name}`;
+            downBtn.disabled = idx === sortable.length - 1;
+            downBtn.className = 'w-10 h-10 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-pink-100 disabled:opacity-25 disabled:hover:bg-transparent';
+            downBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">arrow_downward</span>';
+            downBtn.addEventListener('click', () => {
+              const temp = sortable[idx + 1];
+              sortable[idx + 1] = sortable[idx];
+              sortable[idx] = temp;
+              appData.categories = [...sortable, other];
+              saveState();
+              renderList();
+            });
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.ariaLabel = `删除 ${cat.name}`;
+            delBtn.className = 'w-10 h-10 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-danger-container hover:text-danger transition-colors duration-state-change';
+            delBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">delete</span>';
+            delBtn.addEventListener('click', () => {
+              const count = (appData.records || []).filter(r => r.categoryId === cat.id).length;
+              pendingDeleteId = cat.id;
+              document.getElementById('confirm-title').textContent = `删除「${cat.name}」？`;
+              document.getElementById('confirm-desc').textContent = count > 0
+                ? `该分类下有 ${count} 笔账单，删除后这些账单将归入「其他」。`
+                : '删除后不可恢复。';
+              document.getElementById('confirm-dialog-backdrop').hidden = false;
+            });
+
+            actions.appendChild(upBtn);
+            actions.appendChild(downBtn);
+            actions.appendChild(delBtn);
+            li.appendChild(actions);
+          }
+
+          ul.appendChild(li);
+        });
+      }
+
+      function renderPicker() {
+        const swatchRow = document.getElementById('color-swatch-row');
+        swatchRow.innerHTML = '';
+        COLOR_PALETTE.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', p.name);
+          const selected = p.color === chosenColor;
+          btn.className = `w-8 h-8 rounded-full ${p.dotClass} mx-auto flex items-center justify-center transition-transform duration-state-change ${selected ? 'ring-2 ring-offset-2 ring-pink-500 scale-110' : ''}`;
+          if (selected) btn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-on-danger" aria-hidden="true">check</span>';
+          btn.addEventListener('click', () => {
+            chosenColor = p.color;
+            renderPicker();
+          });
+          swatchRow.appendChild(btn);
+        });
+
+        const emojiGrid = document.getElementById('emoji-grid');
+        emojiGrid.innerHTML = '';
+        EMOJIS.forEach(em => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const selected = em === chosenEmoji;
+          btn.className = `h-10 rounded-md flex items-center justify-center text-xl transition-colors duration-state-change ${selected ? 'bg-pink-100 ring-2 ring-pink-500' : 'hover:bg-pink-100'}`;
+          btn.textContent = em;
+          btn.addEventListener('click', () => {
+            chosenEmoji = em;
+            renderPicker();
+          });
+          emojiGrid.appendChild(btn);
+        });
+      }
+
+      function openCatModal(cat = null) {
+        editingCatId = cat ? cat.id : null;
+        document.getElementById('cat-modal-title').textContent = cat ? '编辑分类' : '新增分类';
+        document.getElementById('input-cat-name').value = cat ? cat.name : '';
+        chosenEmoji = cat ? cat.icon : '☕';
+        chosenColor = (cat && cat.id !== 'c_other') ? (cat.color || '#DB4241') : '#DB4241';
+        document.getElementById('cat-name-error').hidden = true;
+        renderPicker();
+        document.getElementById('cat-modal-backdrop').hidden = false;
+      }
+
+      document.getElementById('btn-add-category').addEventListener('click', () => openCatModal(null));
+      document.getElementById('btn-close-cat-modal').addEventListener('click', () => {
+        document.getElementById('cat-modal-backdrop').hidden = true;
+      });
+
+      document.getElementById('btn-save-cat').addEventListener('click', () => {
+        const name = document.getElementById('input-cat-name').value.trim();
+        const errEl = document.getElementById('cat-name-error');
+        const errText = document.getElementById('cat-name-error-text');
+
+        if (!name || name.length > 6) {
+          errText.textContent = '请输入 1 到 6 个字的分类名称';
+          errEl.hidden = false;
+          return;
+        }
+        const dup = appData.categories.some(c => c.name === name && c.id !== editingCatId);
+        if (dup) {
+          errText.textContent = '分类名称已存在';
+          errEl.hidden = false;
+          return;
+        }
+
+        if (editingCatId) {
+          const idx = appData.categories.findIndex(c => c.id === editingCatId);
+          if (idx !== -1) {
+            appData.categories[idx].name = name;
+            appData.categories[idx].icon = chosenEmoji;
+            if (editingCatId !== 'c_other') {
+              appData.categories[idx].color = chosenColor;
+              appData.categories[idx].bgClass = getBgClass(chosenColor);
+            }
+          }
+        } else {
+          const newCat = {
+            id: 'c_' + Date.now().toString(36),
+            name,
+            icon: chosenEmoji,
+            color: chosenColor,
+            bgClass: getBgClass(chosenColor),
+            order: appData.categories.length,
+            preset: false
+          };
+          const otherIdx = appData.categories.findIndex(c => c.id === 'c_other');
+          if (otherIdx !== -1) {
+            appData.categories.splice(otherIdx, 0, newCat);
+          } else {
+            appData.categories.push(newCat);
+          }
+        }
+
+        saveState();
+        document.getElementById('cat-modal-backdrop').hidden = true;
+        renderList();
+        showToast(editingCatId ? '已更新分类' : '已新增分类');
+      });
+
+      document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
+        document.getElementById('confirm-dialog-backdrop').hidden = true;
+        pendingDeleteId = null;
+      });
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          appData.categories = appData.categories.filter(c => c.id !== pendingDeleteId);
+          (appData.records || []).forEach(r => {
+            if (r.categoryId === pendingDeleteId) r.categoryId = 'c_other';
+          });
+          if (appData.settings && appData.settings.lastCategoryId === pendingDeleteId) {
+            appData.settings.lastCategoryId = 'c_other';
+          }
+          saveState();
+          renderList();
+          showToast('已删除分类，账单已归入「其他」');
+        }
+        document.getElementById('confirm-dialog-backdrop').hidden = true;
+        pendingDeleteId = null;
+      });
+
+      renderList();
+    })();
+  </script>
+
+
+</body></html>

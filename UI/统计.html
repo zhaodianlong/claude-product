@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>统计 — 个人消费记账</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9238de115dd4dc61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pink-50': '#FFF4F6',
+        'pink-100': '#FEE3E8',
+        'pink-200': '#FEC6D2',
+        'pink-300': '#FDA3B7',
+        'pink-400': '#FC7B9D',
+        'pink-500': '#F75588',
+        'pink-600': '#D3316A',
+        'pink-700': '#AC2856',
+        'pink-800': '#861F43',
+        'pink-900': '#631730',
+        'divider': '#F6E4E9',
+        'baseline': '#E9CDD5',
+        'success': '#17875C',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF5E9',
+        'on-success-container': '#4A2B38',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D1',
+        'on-warning-container': '#4A2B38',
+        'danger': '#D93A45',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDE8E9',
+        'on-danger-container': '#4A2B38',
+        'info': '#1F6FC0',
+        'on-info': '#FFFFFF',
+        'info-container': '#E3EEFB',
+        'on-info-container': '#4A2B38',
+        'cat-red': '#DB4241',
+        'cat-red-bg': '#FEE4E1',
+        'cat-blue': '#288DD4',
+        'cat-blue-bg': '#DBEEFE',
+        'cat-green': '#269E5F',
+        'cat-green-bg': '#D5F5DE',
+        'cat-purple': '#7D5EE0',
+        'cat-purple-bg': '#EAE8FE',
+        'cat-orange': '#DC701C',
+        'cat-orange-bg': '#FEE6D7',
+        'cat-cyan': '#1397A3',
+        'cat-cyan-bg': '#D1F3F6',
+        'cat-yellow': '#B38F12',
+        'cat-yellow-bg': '#F7EBCA',
+        'cat-magenta': '#CA4BB5',
+        'cat-magenta-bg': '#FEE1F7',
+        'cat-gray': '#8A9099',
+        'cat-gray-bg': '#EEF0F2',
+        'light-primary': '#FDA3B7',
+        'light-on-primary': '#4A2B38',
+        'light-primary-hover': '#FC7B9D',
+        'light-fab': '#D3316A',
+        'light-on-fab': '#FFFFFF',
+        'light-surface': '#FFF4F6',
+        'light-on-surface': '#4A2B38',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-variant': '#765C68',
+        'light-outline': '#9F8793',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'bottom-safe': '96px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- 主应用容器（移动端流式，桌面端居中最大 480px） -->
+  <div class="min-h-[884px] max-w-[480px] mx-auto bg-light-surface flex flex-col relative pb-bottom-safe" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 顶部月份切换栏（与账单页完全一致） -->
+    <header class="sticky top-0 z-20 bg-light-surface px-lg pt-md pb-sm flex items-center justify-between">
+      <div class="flex items-center gap-xs">
+        <button id="btn-prev-month" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="上个月" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-pink-100 active:bg-pink-200 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+
+        <h1 id="current-month-label" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface px-xs tabular-nums">
+          2026年12月
+        </h1>
+
+        <button id="btn-next-month" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="下个月" disabled class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-pink-100 active:bg-pink-200 disabled:opacity-35 disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+
+      <button id="btn-back-today" type="button" hidden class="h-9 px-md rounded-full bg-pink-100 text-pink-700 font-label text-label-sm hover:bg-pink-200 active:scale-[0.97] transition-transform duration-state-change">
+        <span data-design-text-token="label-sm">回到本月</span>
+      </button>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-1 px-lg flex flex-col gap-xl">
+
+      <!-- 月度汇总卡片 -->
+      <section id="stats-summary-section" aria-label="月度汇总">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-pink-100 rounded-lg p-xl flex flex-col gap-md">
+          <div>
+            <h2 data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">本月总支出</h2>
+            <p id="stats-total" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums mt-xs">¥ 283.30</p>
+          </div>
+          <div class="grid grid-cols-3 gap-sm pt-sm border-t border-baseline">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">消费笔数</span>
+              <span id="stats-count" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">7 笔</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">日均支出</span>
+              <span id="stats-daily-avg" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">¥ 11.80</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">最高单日</span>
+              <span id="stats-max-day" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">¥ 152.30</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 分类占比 -->
+      <section id="category-breakdown-section" aria-label="分类占比">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.12);" class="bg-light-surface-card rounded-lg p-xl flex flex-col gap-lg">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">分类占比</h2>
+            <span id="category-count-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">共 5 个分类</span>
+          </header>
+
+          <ul id="category-bars-list" class="flex flex-col gap-lg">
+            <!-- 动态渲染，保留首屏静态结构 -->
+            <li class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-cat-magenta-bg flex items-center justify-center shrink-0 text-xl" aria-hidden="true">🛒</div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">购物</span>
+                </div>
+                <div class="flex items-baseline gap-sm shrink-0">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">¥ 89.00</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">31.4%</span>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-sm bg-pink-200 overflow-hidden">
+                <div class="h-full rounded-sm bg-pink-500" style="width: 31.4%;"></div>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- 每日趋势（柱状图） -->
+      <section id="daily-trend-section" aria-label="每日趋势">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.12);" class="bg-light-surface-card rounded-lg p-xl flex flex-col gap-md">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">每日趋势</h2>
+            <span id="trend-selected-info" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">点按柱条查看明细</span>
+          </header>
+
+          <!-- 图表区域（顶部预留 28px 防止最高日标签裁切） -->
+          <div id="trend-chart-wrapper" class="pt-7 flex flex-col gap-xs">
+            <div class="relative flex items-end gap-sm">
+              <!-- 纵轴刻度 -->
+              <div id="trend-y-axis" class="flex flex-col justify-between h-32 text-right pr-xs shrink-0 font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                <span>200</span>
+                <span>100</span>
+                <span>0</span>
+              </div>
+
+              <!-- 柱状图主画布 -->
+              <div id="trend-bars-canvas" class="relative flex-1 h-32 border-b border-baseline flex items-end gap-xs">
+                <!-- 水平细实线网格 -->
+                <div class="absolute inset-x-0 top-0 border-t border-divider pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-1/2 border-t border-divider pointer-events-none"></div>
+                <!-- 动态柱条 -->
+              </div>
+            </div>
+
+            <!-- 横轴刻度 -->
+            <div id="trend-x-axis" class="pl-8 flex items-center justify-between font-label text-label-sm text-light-on-surface-variant tabular-nums">
+              <span>1</span>
+              <span>5</span>
+              <span>10</span>
+              <span>15</span>
+              <span>20</span>
+              <span>25</span>
+              <span id="trend-last-day">31</span>
+            </div>
+          </div>
+
+          <!-- 选中日期详情条 -->
+          <div id="trend-detail-bar" hidden class="bg-pink-50 rounded-md px-md py-sm flex items-center justify-between">
+            <span id="trend-detail-text" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">¥ 152.30 · 12月23日</span>
+            <a href="#/bills" data-design-text-token="label-md" class="font-label text-label-md text-pink-700 hover:underline">查看当日账单 ›</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 空状态 -->
+      <section id="stats-empty-state" hidden class="flex-1 flex flex-col items-center justify-center py-2xl text-center gap-md">
+        <div class="w-16 h-16 rounded-full bg-pink-100 flex items-center justify-center text-3xl" aria-hidden="true">📊</div>
+        <div class="flex flex-col gap-xs">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">本月还没有账单</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">记一笔消费后，这里会自动算出分类占比</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 全局悬浮按钮「＋」 -->
+    <div class="fixed bottom-20 inset-x-0 z-30 max-w-[480px] mx-auto pointer-events-none flex justify-end px-lg">
+      <a href="#/bills" data-component-id="button-fab" data-component-type="button" data-component-variant="icon" aria-label="记一笔" style="box-shadow: 0 10px 24px rgba(247, 85, 136, 0.35);" class="pointer-events-auto w-14 h-14 rounded-full bg-pink-500 text-light-on-fab inline-flex items-center justify-center hover:bg-pink-600 active:scale-[0.95] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-700">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+      </a>
+    </div>
+
+    <!-- 底部固定 3 Tab 导航（与账单页完全一致，当前选中「统计」） -->
+    <nav aria-label="主导航" class="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto bg-light-surface-card border-t border-divider">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="页面导航" class="grid grid-cols-3 h-16 items-center">
+          <a href="#/bills" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs h-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">账单</span>
+          </a>
+          <a href="#/stats" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-xs h-full text-pink-600">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">统计</span>
+          </a>
+          <a href="#/me" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs h-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ledger.v1.data';
+      const PRESET_CATEGORIES = [
+        { id: 'c_food', name: '餐饮', icon: '🍜', bgClass: 'bg-cat-red-bg' },
+        { id: 'c_grocery', name: '买菜', icon: '🥬', bgClass: 'bg-cat-green-bg' },
+        { id: 'c_transport', name: '交通', icon: '🚌', bgClass: 'bg-cat-blue-bg' },
+        { id: 'c_shopping', name: '购物', icon: '🛒', bgClass: 'bg-cat-magenta-bg' },
+        { id: 'c_housing', name: '居住', icon: '🏠', bgClass: 'bg-cat-purple-bg' },
+        { id: 'c_utilities', name: '水电燃气', icon: '💡', bgClass: 'bg-cat-yellow-bg' },
+        { id: 'c_telecom', name: '通讯', icon: '📱', bgClass: 'bg-cat-cyan-bg' },
+        { id: 'c_medical', name: '医疗', icon: '💊', bgClass: 'bg-cat-red-bg' },
+        { id: 'c_study', name: '学习', icon: '📚', bgClass: 'bg-cat-blue-bg' },
+        { id: 'c_entertainment', name: '娱乐', icon: '🎮', bgClass: 'bg-cat-orange-bg' },
+        { id: 'c_fashion', name: '服饰美容', icon: '👗', bgClass: 'bg-cat-magenta-bg' },
+        { id: 'c_gifts', name: '人情', icon: '🎁', bgClass: 'bg-cat-orange-bg' },
+        { id: 'c_pet', name: '宠物', icon: '🐾', bgClass: 'bg-cat-green-bg' },
+        { id: 'c_other', name: '其他', icon: '📦', bgClass: 'bg-cat-gray-bg' }
+      ];
+
+      const DEFAULT_RECORDS = [
+        { id: 'r_1', amount: 3200, categoryId: 'c_food', date: '2026-12-24', time: '12:30', note: '午餐 牛肉面' },
+        { id: 'r_2', amount: 400, categoryId: 'c_transport', date: '2026-12-24', time: '08:45', note: '地铁' },
+        { id: 'r_3', amount: 2800, categoryId: 'c_food', date: '2026-12-24', time: '15:10', note: '下午茶 拿铁' },
+        { id: 'r_4', amount: 2200, categoryId: 'c_grocery', date: '2026-12-24', time: '18:20', note: '晚饭 番茄和鸡蛋' },
+        { id: 'r_5', amount: 8900, categoryId: 'c_shopping', date: '2026-12-23', time: '19:00', note: '超市日用品' },
+        { id: 'r_6', amount: 6330, categoryId: 'c_medical', date: '2026-12-23', time: '14:15', note: '维生素片' },
+        { id: 'r_7', amount: 4500, categoryId: 'c_entertainment', date: '2026-12-22', time: '20:00', note: '电影票' }
+      ];
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.records) && Array.isArray(parsed.categories)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return { records: DEFAULT_RECORDS, categories: PRESET_CATEGORIES };
+      }
+
+      function formatYuan(cents) {
+        const val = (cents / 100).toFixed(2);
+        const parts = val.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.');
+      }
+
+      let appData = loadState();
+      let viewYear = 2026;
+      let viewMonth = 12;
+      let selectedDay = null;
+
+      function renderStats() {
+        const monthPrefix = `${viewYear}-${String(viewMonth).padStart(2, '0')}`;
+        const isCurrentMonth = viewYear === 2026 && viewMonth === 12;
+        const daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+        const elapsedDays = isCurrentMonth ? 24 : daysInMonth;
+
+        document.getElementById('current-month-label').textContent = `${viewYear}年${viewMonth}月`;
+        document.getElementById('btn-next-month').disabled = isCurrentMonth;
+        document.getElementById('btn-prev-month').disabled = (viewYear === 2000 && viewMonth === 1);
+        document.getElementById('btn-back-today').hidden = isCurrentMonth;
+        document.getElementById('trend-last-day').textContent = String(daysInMonth);
+
+        const monthRecords = appData.records.filter(r => r.date.startsWith(monthPrefix));
+        const hasRecords = monthRecords.length > 0;
+
+        document.getElementById('stats-summary-section').hidden = !hasRecords;
+        document.getElementById('category-breakdown-section').hidden = !hasRecords;
+        document.getElementById('daily-trend-section').hidden = !hasRecords;
+        document.getElementById('stats-empty-state').hidden = hasRecords;
+
+        if (!hasRecords) return;
+
+        const totalCents = monthRecords.reduce((s, r) => s + r.amount, 0);
+        const dailyAvgCents = Math.round(totalCents / elapsedDays);
+
+        // 按日汇总
+        const dailyTotals = {};
+        for (let d = 1; d <= daysInMonth; d++) dailyTotals[d] = 0;
+        monthRecords.forEach(r => {
+          const dayNum = parseInt(r.date.split('-')[2], 10);
+          dailyTotals[dayNum] = (dailyTotals[dayNum] || 0) + r.amount;
+        });
+
+        let maxDay = 1;
+        let maxDayCents = 0;
+        Object.keys(dailyTotals).forEach(d => {
+          const val = dailyTotals[d];
+          if (val > maxDayCents) {
+            maxDayCents = val;
+            maxDay = Number(d);
+          }
+        });
+
+        document.getElementById('stats-total').textContent = `¥ ${formatYuan(totalCents)}`;
+        document.getElementById('stats-count').textContent = `${monthRecords.length} 笔`;
+        document.getElementById('stats-daily-avg').textContent = `¥ ${formatYuan(dailyAvgCents)}`;
+        document.getElementById('stats-max-day').textContent = `¥ ${formatYuan(maxDayCents)}`;
+
+        // 分类占比
+        const catSums = {};
+        monthRecords.forEach(r => {
+          catSums[r.categoryId] = (catSums[r.categoryId] || 0) + r.amount;
+        });
+        const catMap = {};
+        appData.categories.forEach(c => { catMap[c.id] = c; });
+
+        const sortedCats = Object.keys(catSums)
+          .map(cid => ({
+            cat: catMap[cid] || PRESET_CATEGORIES[13],
+            cents: catSums[cid]
+          }))
+          .sort((a, b) => b.cents - a.cents);
+
+        document.getElementById('category-count-badge').textContent = `共 ${sortedCats.length} 个分类`;
+        const barsList = document.getElementById('category-bars-list');
+        barsList.innerHTML = '';
+
+        sortedCats.forEach(item => {
+          const pct = (item.cents / totalCents) * 100;
+          const pctLabel = pct < 0.1 ? '<0.1%' : `${pct.toFixed(1)}%`;
+          const li = document.createElement('li');
+          li.className = 'flex flex-col gap-sm';
+          li.innerHTML = `
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-10 h-10 rounded-md ${item.cat.bgClass || 'bg-cat-gray-bg'} flex items-center justify-center shrink-0 text-xl" aria-hidden="true">${item.cat.icon}</div>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">${item.cat.name}</span>
+              </div>
+              <div class="flex items-baseline gap-sm shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">¥ ${formatYuan(item.cents)}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums w-12 text-right">${pctLabel}</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-sm bg-pink-200 overflow-hidden">
+              <div class="h-full rounded-sm bg-pink-500" style="width: ${Math.max(pct, 2)}%;"></div>
+            </div>
+          `;
+          barsList.appendChild(li);
+        });
+
+        // 每日趋势柱状图
+        const maxYuan = Math.ceil(maxDayCents / 100);
+        const yMax = Math.max(100, Math.ceil(maxYuan / 50) * 50);
+        document.getElementById('trend-y-axis').innerHTML = `
+          <span>${yMax}</span>
+          <span>${Math.round(yMax / 2)}</span>
+          <span>0</span>
+        `;
+
+        const canvas = document.getElementById('trend-bars-canvas');
+        canvas.innerHTML = `
+          <div class="absolute inset-x-0 top-0 border-t border-divider pointer-events-none"></div>
+          <div class="absolute inset-x-0 top-1/2 border-t border-divider pointer-events-none"></div>
+        `;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cents = dailyTotals[d];
+          const col = document.createElement('button');
+          col.type = 'button';
+          col.setAttribute('aria-label', `${viewMonth}月${d}日 支出 ${formatYuan(cents)} 元`);
+          col.className = 'flex-1 h-full flex flex-col justify-end items-center relative group focus:outline-none';
+
+          if (cents > 0) {
+            const heightPct = Math.max(6, Math.round((cents / 100 / yMax) * 100));
+            const isMax = d === maxDay;
+            const isSelected = d === selectedDay;
+
+            if (isMax) {
+              const topTag = document.createElement('span');
+              topTag.className = 'absolute -top-[22px] font-label text-label-sm text-pink-700 tabular-nums whitespace-nowrap';
+              topTag.textContent = `¥${Math.round(cents / 100)}`;
+              col.appendChild(topTag);
+            }
+
+            const bar = document.createElement('div');
+            bar.style.height = `${heightPct}%`;
+            bar.className = `w-full max-w-[24px] rounded-t-sm transition-colors duration-state-change ${isMax ? 'bg-pink-700' : (isSelected ? 'bg-pink-600' : 'bg-pink-500')}`;
+            col.appendChild(bar);
+          }
+
+          col.addEventListener('click', () => {
+            selectedDay = d;
+            const detailBar = document.getElementById('trend-detail-bar');
+            const detailText = document.getElementById('trend-detail-text');
+            detailText.textContent = `¥ ${formatYuan(cents)} · ${viewMonth}月${d}日`;
+            detailBar.hidden = false;
+            renderStats();
+          });
+
+          canvas.appendChild(col);
+        }
+      }
+
+      document.getElementById('btn-prev-month').addEventListener('click', () => {
+        if (viewMonth === 1) { viewYear--; viewMonth = 12; } else { viewMonth--; }
+        selectedDay = null;
+        document.getElementById('trend-detail-bar').hidden = true;
+        renderStats();
+      });
+      document.getElementById('btn-next-month').addEventListener('click', () => {
+        if (viewYear === 2026 && viewMonth === 12) return;
+        if (viewMonth === 12) { viewYear++; viewMonth = 1; } else { viewMonth++; }
+        selectedDay = null;
+        document.getElementById('trend-detail-bar').hidden = true;
+        renderStats();
+      });
+      document.getElementById('btn-back-today').addEventListener('click', () => {
+        viewYear = 2026;
+        viewMonth = 12;
+        selectedDay = null;
+        document.getElementById('trend-detail-bar').hidden = true;
+        renderStats();
+      });
+
+      renderStats();
+    })();
+  </script>
+
+
+</body></html>

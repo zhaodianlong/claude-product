@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>我的 — 个人消费记账</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9238de115dd4dc61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pink-50': '#FFF4F6',
+        'pink-100': '#FEE3E8',
+        'pink-200': '#FEC6D2',
+        'pink-300': '#FDA3B7',
+        'pink-400': '#FC7B9D',
+        'pink-500': '#F75588',
+        'pink-600': '#D3316A',
+        'pink-700': '#AC2856',
+        'pink-800': '#861F43',
+        'pink-900': '#631730',
+        'divider': '#F6E4E9',
+        'baseline': '#E9CDD5',
+        'success': '#17875C',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF5E9',
+        'on-success-container': '#4A2B38',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D1',
+        'on-warning-container': '#4A2B38',
+        'danger': '#D93A45',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDE8E9',
+        'on-danger-container': '#4A2B38',
+        'info': '#1F6FC0',
+        'on-info': '#FFFFFF',
+        'info-container': '#E3EEFB',
+        'on-info-container': '#4A2B38',
+        'cat-red': '#DB4241',
+        'cat-red-bg': '#FEE4E1',
+        'cat-blue': '#288DD4',
+        'cat-blue-bg': '#DBEEFE',
+        'cat-green': '#269E5F',
+        'cat-green-bg': '#D5F5DE',
+        'cat-purple': '#7D5EE0',
+        'cat-purple-bg': '#EAE8FE',
+        'cat-orange': '#DC701C',
+        'cat-orange-bg': '#FEE6D7',
+        'cat-cyan': '#1397A3',
+        'cat-cyan-bg': '#D1F3F6',
+        'cat-yellow': '#B38F12',
+        'cat-yellow-bg': '#F7EBCA',
+        'cat-magenta': '#CA4BB5',
+        'cat-magenta-bg': '#FEE1F7',
+        'cat-gray': '#8A9099',
+        'cat-gray-bg': '#EEF0F2',
+        'light-primary': '#FDA3B7',
+        'light-on-primary': '#4A2B38',
+        'light-primary-hover': '#FC7B9D',
+        'light-fab': '#D3316A',
+        'light-on-fab': '#FFFFFF',
+        'light-surface': '#FFF4F6',
+        'light-on-surface': '#4A2B38',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-variant': '#765C68',
+        'light-outline': '#9F8793',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'bottom-safe': '96px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- 主应用容器（移动端流式，桌面端居中最大 480px） -->
+  <div class="min-h-[884px] max-w-[480px] mx-auto bg-light-surface flex flex-col relative pb-bottom-safe" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 顶部标题栏 -->
+    <header class="sticky top-0 z-20 bg-light-surface px-lg pt-md pb-sm flex items-center justify-between min-h-[60px]">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface px-xs">
+        我的
+      </h1>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-1 px-lg flex flex-col gap-xl">
+
+      <!-- 备份提醒条（超过 30 天未备份或首次达到 20 笔未备份时展示） -->
+      <section id="backup-reminder-section" aria-label="备份提醒">
+        <a href="#/me/backup" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-warning-container rounded-lg p-lg flex items-center justify-between gap-md hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="material-symbols-outlined text-warning shrink-0" aria-hidden="true">schedule</span>
+            <span id="backup-reminder-text" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container truncate">已 35 天未备份</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-pink-700 shrink-0">去备份 ›</span>
+        </a>
+      </section>
+
+      <!-- 主功能入口列表 -->
+      <section aria-label="功能与设置">
+        <nav aria-label="我的菜单">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.12);" class="bg-light-surface-card rounded-lg divide-y divide-divider overflow-hidden">
+            <li>
+              <a href="#/me/categories" class="px-lg py-md min-h-[60px] flex items-center justify-between gap-md hover:bg-pink-50 active:bg-pink-200 transition-colors duration-state-change">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-pink-100 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-pink-600" aria-hidden="true">category</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">分类管理</div>
+                    <div id="category-count-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">14 个消费分类</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#/me/backup" class="px-lg py-md min-h-[60px] flex items-center justify-between gap-md hover:bg-pink-50 active:bg-pink-200 transition-colors duration-state-change">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-pink-100 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-pink-600" aria-hidden="true">cloud_download</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">数据备份与恢复</div>
+                    <div id="last-backup-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">上次备份：2026-11-19</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="#/me/about" class="px-lg py-md min-h-[60px] flex items-center justify-between gap-md hover:bg-pink-50 active:bg-pink-200 transition-colors duration-state-change">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-10 h-10 rounded-md bg-pink-100 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-pink-600" aria-hidden="true">help_outline</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">关于与帮助</div>
+                    <div data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">使用说明与数据安全提示</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </section>
+
+      <!-- 本地存储说明卡片 -->
+      <section aria-label="本机数据状态">
+        <div class="bg-pink-100 rounded-lg px-lg py-md flex items-center gap-md">
+          <span class="material-symbols-outlined text-pink-700 shrink-0" aria-hidden="true">verified_user</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            数据仅保存在本机浏览器，不上传服务器。建议定期导出备份文件。
+          </p>
+        </div>
+      </section>
+
+      <!-- 版本号注脚 -->
+      <footer class="pt-sm text-center">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">个人消费记账 V1.0</p>
+      </footer>
+
+    </main>
+
+    <!-- 全局悬浮按钮「＋」 -->
+    <div class="fixed bottom-20 inset-x-0 z-30 max-w-[480px] mx-auto pointer-events-none flex justify-end px-lg">
+      <a href="#/bills" data-component-id="button-fab" data-component-type="button" data-component-variant="icon" aria-label="记一笔" style="box-shadow: 0 10px 24px rgba(247, 85, 136, 0.35);" class="pointer-events-auto w-14 h-14 rounded-full bg-pink-500 text-light-on-fab inline-flex items-center justify-center hover:bg-pink-600 active:scale-[0.95] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-700">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add</span>
+      </a>
+    </div>
+
+    <!-- 底部固定 3 Tab 导航（与账单页、统计页完全一致，当前选中「我的」） -->
+    <nav aria-label="主导航" class="fixed bottom-0 inset-x-0 z-30 max-w-[480px] mx-auto bg-light-surface-card border-t border-divider">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="页面导航" class="grid grid-cols-3 h-16 items-center">
+          <a href="#/bills" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs h-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">账单</span>
+          </a>
+          <a href="#/stats" role="tab" aria-selected="false" class="flex flex-col items-center justify-center gap-xs h-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">统计</span>
+          </a>
+          <a href="#/me" role="tab" aria-selected="true" class="flex flex-col items-center justify-center gap-xs h-full text-pink-600">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">我的</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ledger.v1.data';
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          if (data && Array.isArray(data.categories)) {
+            document.getElementById('category-count-subtitle').textContent = `${data.categories.length} 个消费分类`;
+          }
+          if (data && data.settings && data.settings.lastBackupAt) {
+            const dt = new Date(data.settings.lastBackupAt);
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            const d = String(dt.getDate()).padStart(2, '0');
+            document.getElementById('last-backup-subtitle').textContent = `上次备份：${y}-${m}-${d}`;
+            const daysDiff = Math.floor((Date.now() - dt.getTime()) / (1000 * 60 * 60 * 24));
+            if (daysDiff <= 30) {
+              document.getElementById('backup-reminder-section').hidden = true;
+            } else {
+              document.getElementById('backup-reminder-text').textContent = `已 ${daysDiff} 天未备份`;
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

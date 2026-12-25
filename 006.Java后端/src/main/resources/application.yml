@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: ledger-java-backend
+  # 本地开发可从项目根目录的 .env 读取 DB_* / JWT_* / CORS_ORIGINS（文件不存在时忽略，改用系统环境变量）
+  config:
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:ledger}?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  web:
+    resources:
+      add-mappings: false
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+app:
+  timezone: ${APP_TIMEZONE:Asia/Shanghai}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expires-in: ${JWT_EXPIRES_IN:7d}
+    issuer: ${JWT_ISSUER:ledger-api}
+    audience: ${JWT_AUDIENCE:ledger-web}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5179,http://localhost:5179}
+logging:
+  level:
+    root: INFO

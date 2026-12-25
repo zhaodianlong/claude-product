@@ -1,0 +1,24 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+
+# 本地环境变量与密钥（模板 .env.example 需要提交）
+.env
+.env.*
+!.env.example
+*.local
+
+# 日志与编辑器/系统临时文件
+*.log
+npm-debug.log*
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

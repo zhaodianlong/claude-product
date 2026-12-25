@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#FFF4F6">
+  <meta name="description" content="轻量、打开即记的个人消费记账网页应用。数据只保存在本机，不注册、不登录、不上传。">
+  <title>个人消费记账</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F75588'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="banners" id="banners"></div>
+    <main class="main" id="main"></main>
+
+    <button class="fab" id="fab" type="button" aria-label="记一笔">
+      <span data-icon="plus" aria-hidden="true"></span>
+    </button>
+
+    <nav class="tabs" id="tabs" aria-label="主导航">
+      <a class="tab" href="#/bills" data-tab="/bills"><span class="tab-icon" data-icon="receipt" aria-hidden="true"></span><span>账单</span></a>
+      <a class="tab" href="#/stats" data-tab="/stats"><span class="tab-icon" data-icon="chart" aria-hidden="true"></span><span>统计</span></a>
+      <a class="tab" href="#/me" data-tab="/me"><span class="tab-icon" data-icon="user" aria-hidden="true"></span><span>我的</span></a>
+    </nav>
+  </div>
+
+  <div class="sheet-root" id="sheet-root" hidden></div>
+  <div class="dialog-root" id="dialog-root" hidden></div>
+  <div class="toast-root" id="toast-root" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:24px;text-align:center">需要启用 JavaScript 才能使用这个应用。</p></noscript>
+
+  <script src="js/util.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/view-bills.js"></script>
+  <script src="js/view-stats.js"></script>
+  <script src="js/view-me.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>登录 — 个人消费记账</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9238de115dd4dc61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pink-50': '#FFF4F6',
+        'pink-100': '#FEE3E8',
+        'pink-200': '#FEC6D2',
+        'pink-300': '#FDA3B7',
+        'pink-400': '#FC7B9D',
+        'pink-500': '#F75588',
+        'pink-600': '#D3316A',
+        'pink-700': '#AC2856',
+        'pink-800': '#861F43',
+        'pink-900': '#631730',
+        'divider': '#F6E4E9',
+        'baseline': '#E9CDD5',
+        'success': '#17875C',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF5E9',
+        'on-success-container': '#4A2B38',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D1',
+        'on-warning-container': '#4A2B38',
+        'danger': '#D93A45',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDE8E9',
+        'on-danger-container': '#4A2B38',
+        'info': '#1F6FC0',
+        'on-info': '#FFFFFF',
+        'info-container': '#E3EEFB',
+        'on-info-container': '#4A2B38',
+        'cat-red': '#DB4241',
+        'cat-red-bg': '#FEE4E1',
+        'cat-blue': '#288DD4',
+        'cat-blue-bg': '#DBEEFE',
+        'cat-green': '#269E5F',
+        'cat-green-bg': '#D5F5DE',
+        'cat-purple': '#7D5EE0',
+        'cat-purple-bg': '#EAE8FE',
+        'cat-orange': '#DC701C',
+        'cat-orange-bg': '#FEE6D7',
+        'cat-cyan': '#1397A3',
+        'cat-cyan-bg': '#D1F3F6',
+        'cat-yellow': '#B38F12',
+        'cat-yellow-bg': '#F7EBCA',
+        'cat-magenta': '#CA4BB5',
+        'cat-magenta-bg': '#FEE1F7',
+        'cat-gray': '#8A9099',
+        'cat-gray-bg': '#EEF0F2',
+        'light-primary': '#FDA3B7',
+        'light-on-primary': '#4A2B38',
+        'light-primary-hover': '#FC7B9D',
+        'light-fab': '#D3316A',
+        'light-on-fab': '#FFFFFF',
+        'light-surface': '#FFF4F6',
+        'light-on-surface': '#4A2B38',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-variant': '#765C68',
+        'light-outline': '#9F8793',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'bottom-safe': '96px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- 顶部胶囊 Toast -->
+  <div id="toast-container" class="fixed top-lg inset-x-0 z-50 flex justify-center pointer-events-none px-lg" aria-live="polite">
+    <div id="toast-pill" hidden class="bg-light-on-surface text-light-surface-card rounded-full px-xl py-sm flex items-center gap-sm pointer-events-auto" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.18);">
+      <span class="material-symbols-outlined text-[18px] text-pink-300" aria-hidden="true">check_circle</span>
+      <span id="toast-text" data-design-text-token="label-md" class="font-label text-label-md">登录成功</span>
+    </div>
+  </div>
+
+  <!-- 认证页居中单卡布局（无底部导航） -->
+  <main class="min-h-[884px] max-w-[480px] mx-auto bg-light-surface px-lg py-2xl flex flex-col justify-center gap-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 品牌标识与欢迎语 -->
+    <header class="flex flex-col items-center text-center gap-md">
+      <div class="w-16 h-16 rounded-lg bg-pink-500 text-light-on-fab flex items-center justify-center" style="box-shadow: 0 10px 24px rgba(247, 85, 136, 0.3);">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">savings</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">个人消费记账</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">欢迎回来，登录后继续记录日常消费</p>
+      </div>
+    </header>
+
+    <!-- 登录表单卡片 -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.12);" class="bg-light-surface-card rounded-lg p-2xl">
+      <form id="login-form" class="flex flex-col gap-lg" novalidate>
+
+        <!-- 账号输入 -->
+        <div class="flex flex-col gap-xs">
+          <label for="input-account" class="sr-only">账号</label>
+          <div class="rounded-md px-lg py-md border border-divider focus-within:border-pink-500 bg-light-surface-card flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] shrink-0" aria-hidden="true">person</span>
+            <input id="input-account" name="account" type="text" autocomplete="username" placeholder="请输入账号或手机号" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-title text-title-md text-light-on-surface placeholder:text-light-outline">
+          </div>
+          <p id="account-error" hidden class="font-body text-body-md text-danger flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md">请输入账号</span>
+          </p>
+        </div>
+
+        <!-- 密码输入（带显示/隐藏切换） -->
+        <div class="flex flex-col gap-xs">
+          <label for="input-password" class="sr-only">密码</label>
+          <div class="rounded-md pl-lg pr-xs py-xs border border-divider focus-within:border-pink-500 bg-light-surface-card flex items-center gap-sm transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] shrink-0" aria-hidden="true">lock</span>
+            <input id="input-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-title text-title-md text-light-on-surface placeholder:text-light-outline">
+            <button id="btn-toggle-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="显示密码" aria-pressed="false" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-pink-100 shrink-0 transition-colors duration-state-change">
+              <span id="password-eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility_off</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-xs">
+            <p id="password-error" hidden class="font-body text-body-md text-danger flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span data-design-text-token="body-md">请输入密码</span>
+            </p>
+            <button id="btn-forgot-password" type="button" class="ml-auto font-label text-label-sm text-pink-700 hover:underline">
+              <span data-design-text-token="label-sm">忘记密码？</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 主登录按钮 -->
+        <button id="btn-login" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-sm w-full h-12 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-hover active:bg-light-primary-hover active:scale-[0.97] transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-500">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">登 录</span>
+        </button>
+
+      </form>
+    </article>
+
+    <!-- 底部提示 -->
+    <footer class="text-center">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+        个人消费记账 V1.0 · 数据保存在本机
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const accountInput = document.getElementById('input-account');
+      const passwordInput = document.getElementById('input-password');
+      const accountErr = document.getElementById('account-error');
+      const passwordErr = document.getElementById('password-error');
+      const toggleBtn = document.getElementById('btn-toggle-password');
+      const eyeIcon = document.getElementById('password-eye-icon');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const pill = document.getElementById('toast-pill');
+        document.getElementById('toast-text').textContent = msg;
+        pill.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { pill.hidden = true; }, 2000);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        eyeIcon.textContent = isHidden ? 'visibility' : 'visibility_off';
+        toggleBtn.setAttribute('aria-label', isHidden ? '隐藏密码' : '显示密码');
+        toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+      });
+
+      accountInput.addEventListener('input', () => {
+        if (accountInput.value.trim()) accountErr.hidden = true;
+      });
+      passwordInput.addEventListener('input', () => {
+        if (passwordInput.value) passwordErr.hidden = true;
+      });
+
+      document.getElementById('btn-forgot-password').addEventListener('click', () => {
+        showToast('请联系管理员或重置本机密码');
+      });
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const acc = accountInput.value.trim();
+        const pwd = passwordInput.value;
+        let ok = true;
+
+        if (!acc) {
+          accountErr.hidden = false;
+          ok = false;
+        }
+        if (!pwd) {
+          passwordErr.hidden = false;
+          ok = false;
+        }
+        if (!ok) return;
+
+        showToast('登录成功');
+      });
+    })();
+  </script>
+
+
+</body></html>

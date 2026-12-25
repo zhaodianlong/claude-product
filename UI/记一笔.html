@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>记一笔 — 个人消费记账</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9238de115dd4dc61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pink-50': '#FFF4F6',
+        'pink-100': '#FEE3E8',
+        'pink-200': '#FEC6D2',
+        'pink-300': '#FDA3B7',
+        'pink-400': '#FC7B9D',
+        'pink-500': '#F75588',
+        'pink-600': '#D3316A',
+        'pink-700': '#AC2856',
+        'pink-800': '#861F43',
+        'pink-900': '#631730',
+        'divider': '#F6E4E9',
+        'baseline': '#E9CDD5',
+        'success': '#17875C',
+        'on-success': '#FFFFFF',
+        'success-container': '#DDF5E9',
+        'on-success-container': '#4A2B38',
+        'warning': '#8A5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D1',
+        'on-warning-container': '#4A2B38',
+        'danger': '#D93A45',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDE8E9',
+        'on-danger-container': '#4A2B38',
+        'info': '#1F6FC0',
+        'on-info': '#FFFFFF',
+        'info-container': '#E3EEFB',
+        'on-info-container': '#4A2B38',
+        'cat-red': '#DB4241',
+        'cat-red-bg': '#FEE4E1',
+        'cat-blue': '#288DD4',
+        'cat-blue-bg': '#DBEEFE',
+        'cat-green': '#269E5F',
+        'cat-green-bg': '#D5F5DE',
+        'cat-purple': '#7D5EE0',
+        'cat-purple-bg': '#EAE8FE',
+        'cat-orange': '#DC701C',
+        'cat-orange-bg': '#FEE6D7',
+        'cat-cyan': '#1397A3',
+        'cat-cyan-bg': '#D1F3F6',
+        'cat-yellow': '#B38F12',
+        'cat-yellow-bg': '#F7EBCA',
+        'cat-magenta': '#CA4BB5',
+        'cat-magenta-bg': '#FEE1F7',
+        'cat-gray': '#8A9099',
+        'cat-gray-bg': '#EEF0F2',
+        'light-primary': '#FDA3B7',
+        'light-on-primary': '#4A2B38',
+        'light-primary-hover': '#FC7B9D',
+        'light-fab': '#D3316A',
+        'light-on-fab': '#FFFFFF',
+        'light-surface': '#FFF4F6',
+        'light-on-surface': '#4A2B38',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-variant': '#765C68',
+        'light-outline': '#9F8793',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'bottom-safe': '96px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- 顶部胶囊 Toast -->
+  <div id="toast-container" class="fixed top-lg inset-x-0 z-50 flex justify-center pointer-events-none px-lg" aria-live="polite">
+    <div id="toast-pill" hidden class="bg-light-on-surface text-light-surface-card rounded-full px-xl py-sm flex items-center gap-sm pointer-events-auto" style="box-shadow: 0 8px 24px rgba(247, 85, 136, 0.18);">
+      <span class="material-symbols-outlined text-[18px] text-pink-300" aria-hidden="true">check_circle</span>
+      <span id="toast-text" data-design-text-token="label-md" class="font-label text-label-md">已记一笔 ¥32.00</span>
+    </div>
+  </div>
+
+  <!-- 底层账单页背景（半透明遮罩下可见） -->
+  <div class="min-h-[884px] max-w-[480px] mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 账单页底层轮廓（仅作背景衬托） -->
+    <div aria-hidden="true" class="px-lg pt-md flex flex-col gap-lg opacity-60 pointer-events-none select-none">
+      <div class="flex items-center gap-xs">
+        <span class="w-11 h-11 rounded-full inline-flex items-center justify-center"><span class="material-symbols-outlined">chevron_left</span></span>
+        <span class="font-headline text-headline-lg">2026年12月</span>
+        <span class="w-11 h-11 rounded-full inline-flex items-center justify-center opacity-35"><span class="material-symbols-outlined">chevron_right</span></span>
+      </div>
+      <div class="bg-pink-100 rounded-lg p-xl">
+        <div class="font-body text-body-md text-light-on-surface-variant">本月支出</div>
+        <div class="font-display text-display-lg tabular-nums mt-xs">¥ 283.30</div>
+      </div>
+    </div>
+
+    <!-- 遮罩 + 记一笔底部弹层（默认展开展示） -->
+    <div class="fixed inset-0 z-40 bg-light-on-surface/40 flex items-end justify-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" class="w-full max-w-[480px] bg-light-surface-card rounded-t-xl px-lg pt-lg pb-2xl flex flex-col gap-lg max-h-[813px] overflow-y-auto" style="box-shadow: 0 -8px 32px rgba(247, 85, 136, 0.16);" data-stitch-vh="max-h-[813px]===max-h-[92vh]">
+        <!-- 弹层顶部标题栏 -->
+        <div class="flex items-center justify-between">
+          <a href="#/bills" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="关闭并返回账单" class="w-11 h-11 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-pink-100 active:bg-pink-200 transition-colors duration-state-change">
+            <span class="material-symbols-outlined">close</span>
+          </a>
+
+          <h1 id="entry-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">记一笔</h1>
+
+          <button id="btn-toggle-edit-preview" type="button" class="h-10 px-sm rounded-full text-pink-700 font-label text-label-sm hover:bg-pink-50 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">编辑态</span>
+          </button>
+        </div>
+
+        <!-- 金额输入框 -->
+        <div class="flex flex-col gap-xs">
+          <label for="input-amount" class="sr-only">消费金额</label>
+          <div class="bg-pink-50 rounded-md px-lg py-md border border-pink-500 flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant shrink-0">金额</span>
+            <div class="flex items-baseline justify-end gap-xs flex-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">¥</span>
+              <input id="input-amount" type="text" inputmode="decimal" value="32.00" placeholder="0.00" autocomplete="off" class="w-full text-right bg-transparent border-0 p-0 focus:ring-0 font-display text-display-lg-mobile text-light-on-surface tabular-nums placeholder:text-light-outline">
+            </div>
+          </div>
+          <p id="amount-error" hidden class="font-body text-body-md text-danger px-xs flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span data-design-text-token="body-md">请输入大于 0 的有效金额</span>
+          </p>
+        </div>
+
+        <!-- 分类 5 列宫格 -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">分类</span>
+          <div id="category-grid" class="grid grid-cols-5 gap-sm max-h-52 overflow-y-auto py-xs">
+            <!-- 动态渲染 14 个预设分类 -->
+          </div>
+        </div>
+
+        <!-- 日期快捷选择 -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between px-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">日期</span>
+            <span id="selected-date-display" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">今天 · 12月24日</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button type="button" data-date-offset="0" class="date-chip h-10 px-md rounded-full bg-pink-100 text-pink-700 font-label text-label-md">今天</button>
+            <button type="button" data-date-offset="-1" class="date-chip h-10 px-md rounded-full bg-pink-50 text-light-on-surface-variant font-label text-label-md hover:bg-pink-100">昨天</button>
+            <button type="button" data-date-offset="-2" class="date-chip h-10 px-md rounded-full bg-pink-50 text-light-on-surface-variant font-label text-label-md hover:bg-pink-100">前天</button>
+            <label class="relative inline-flex items-center">
+              <span class="h-10 px-md rounded-full bg-pink-50 text-light-on-surface-variant font-label text-label-md hover:bg-pink-100 inline-flex items-center gap-xs cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md">其他日期</span>
+              </span>
+              <input id="input-date-picker" type="date" min="2000-01-01" max="2026-12-24" class="sr-only">
+            </label>
+          </div>
+        </div>
+
+        <!-- 备注单行输入 -->
+        <div class="flex flex-col gap-xs">
+          <div class="bg-light-surface-card rounded-md px-lg py-sm border border-divider focus-within:border-pink-500 flex items-center gap-md transition-colors duration-state-change">
+            <label for="input-note" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant shrink-0">备注</label>
+            <input id="input-note" type="text" maxlength="100" value="午餐 牛肉面" placeholder="写点什么（选填）" class="w-full bg-transparent border-0 p-0 focus:ring-0 font-title text-title-md text-light-on-surface placeholder:text-light-outline">
+            <span id="note-counter" hidden class="font-label text-label-sm text-light-on-surface-variant shrink-0 tabular-nums">100</span>
+          </div>
+        </div>
+
+        <!-- 底部操作按钮区 -->
+        <div class="flex items-center gap-md">
+          <button id="btn-delete-entry" type="button" hidden class="h-12 px-xl rounded-full bg-danger text-on-danger font-label text-label-lg shrink-0 active:scale-[0.97] transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">删除</span>
+          </button>
+
+          <button id="btn-save-entry" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 h-12 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-hover active:bg-light-primary-hover active:scale-[0.97] disabled:bg-pink-200 disabled:text-light-on-surface-variant disabled:cursor-not-allowed transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">保 存</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ledger.v1.data';
+      const PRESET_CATEGORIES = [
+        { id: 'c_food', name: '餐饮', icon: '🍜', bgClass: 'bg-cat-red-bg' },
+        { id: 'c_grocery', name: '买菜', icon: '🥬', bgClass: 'bg-cat-green-bg' },
+        { id: 'c_transport', name: '交通', icon: '🚌', bgClass: 'bg-cat-blue-bg' },
+        { id: 'c_shopping', name: '购物', icon: '🛒', bgClass: 'bg-cat-magenta-bg' },
+        { id: 'c_housing', name: '居住', icon: '🏠', bgClass: 'bg-cat-purple-bg' },
+        { id: 'c_utilities', name: '水电燃气', icon: '💡', bgClass: 'bg-cat-yellow-bg' },
+        { id: 'c_telecom', name: '通讯', icon: '📱', bgClass: 'bg-cat-cyan-bg' },
+        { id: 'c_medical', name: '医疗', icon: '💊', bgClass: 'bg-cat-red-bg' },
+        { id: 'c_study', name: '学习', icon: '📚', bgClass: 'bg-cat-blue-bg' },
+        { id: 'c_entertainment', name: '娱乐', icon: '🎮', bgClass: 'bg-cat-orange-bg' },
+        { id: 'c_fashion', name: '服饰美容', icon: '👗', bgClass: 'bg-cat-magenta-bg' },
+        { id: 'c_gifts', name: '人情', icon: '🎁', bgClass: 'bg-cat-orange-bg' },
+        { id: 'c_pet', name: '宠物', icon: '🐾', bgClass: 'bg-cat-green-bg' },
+        { id: 'c_other', name: '其他', icon: '📦', bgClass: 'bg-cat-gray-bg' }
+      ];
+
+      let categories = PRESET_CATEGORIES;
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+            categories = parsed.categories;
+          }
+        }
+      } catch (e) {}
+
+      let selectedCategoryId = 'c_food';
+      let selectedDate = '2026-12-24';
+      let isEditPreview = false;
+      let toastTimer = null;
+
+      function renderCategories() {
+        const grid = document.getElementById('category-grid');
+        grid.innerHTML = '';
+        categories.forEach(cat => {
+          const isSelected = cat.id === selectedCategoryId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex flex-col items-center justify-center gap-xs py-sm px-xs rounded-md transition-colors duration-state-change ${isSelected ? 'bg-pink-100 ring-2 ring-pink-500' : 'hover:bg-pink-50'}`;
+          btn.innerHTML = `
+            <span class="w-10 h-10 rounded-md ${cat.bgClass || 'bg-cat-gray-bg'} flex items-center justify-center text-xl" aria-hidden="true">${cat.icon}</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate w-full text-center">${cat.name}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedCategoryId = cat.id;
+            renderCategories();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function formatShortDate(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        if (dateStr === '2026-12-24') return `今天 · ${m}月${d}日`;
+        if (dateStr === '2026-12-23') return `昨天 · ${m}月${d}日`;
+        if (dateStr === '2026-12-22') return `前天 · ${m}月${d}日`;
+        return `${y}年${m}月${d}日`;
+      }
+
+      function updateDateUI() {
+        document.getElementById('selected-date-display').textContent = formatShortDate(selectedDate);
+        document.querySelectorAll('.date-chip').forEach(chip => {
+          const offset = Number(chip.dataset.dateOffset);
+          const target = offset === 0 ? '2026-12-24' : (offset === -1 ? '2026-12-23' : '2026-12-22');
+          chip.className = selectedDate === target
+            ? 'date-chip h-10 px-md rounded-full bg-pink-100 text-pink-700 font-label text-label-md'
+            : 'date-chip h-10 px-md rounded-full bg-pink-50 text-light-on-surface-variant font-label text-label-md hover:bg-pink-100';
+        });
+      }
+
+      document.getElementById('btn-toggle-edit-preview').addEventListener('click', () => {
+        isEditPreview = !isEditPreview;
+        document.getElementById('entry-modal-title').textContent = isEditPreview ? '编辑账单' : '记一笔';
+        document.getElementById('btn-delete-entry').hidden = !isEditPreview;
+        document.getElementById('btn-toggle-edit-preview').querySelector('span').textContent = isEditPreview ? '新增态' : '编辑态';
+      });
+
+      document.getElementById('input-amount').addEventListener('input', (e) => {
+        let v = e.target.value.replace(/[^\d.]/g, '');
+        const dotIdx = v.indexOf('.');
+        if (dotIdx !== -1) {
+          v = v.slice(0, dotIdx + 1) + v.slice(dotIdx + 1).replace(/\./g, '').slice(0, 2);
+        }
+        e.target.value = v;
+        const val = parseFloat(v);
+        const valid = v !== '' && !isNaN(val) && val > 0 && val <= 999999.99;
+        document.getElementById('btn-save-entry').disabled = !valid;
+        document.getElementById('amount-error').hidden = (v === '' || valid);
+      });
+
+      document.querySelectorAll('.date-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const offset = Number(chip.dataset.dateOffset);
+          selectedDate = offset === 0 ? '2026-12-24' : (offset === -1 ? '2026-12-23' : '2026-12-22');
+          updateDateUI();
+        });
+      });
+
+      document.getElementById('input-date-picker').addEventListener('change', (e) => {
+        if (e.target.value) {
+          selectedDate = e.target.value;
+          updateDateUI();
+        }
+      });
+
+      document.getElementById('btn-save-entry').addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('input-amount').value);
+        if (isNaN(val) || val <= 0) return;
+        const cents = Math.round(val * 100);
+        const note = document.getElementById('input-note').value.trim();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          const data = raw ? JSON.parse(raw) : { schemaVersion: 1, records: [], categories, settings: {} };
+          data.records = data.records || [];
+          data.records.unshift({
+            id: 'r_' + Date.now().toString(36),
+            amount: cents,
+            categoryId: selectedCategoryId,
+            date: selectedDate,
+            time: '12:35',
+            note,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          });
+          data.settings = data.settings || {};
+          data.settings.lastCategoryId = selectedCategoryId;
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+
+        const pill = document.getElementById('toast-pill');
+        document.getElementById('toast-text').textContent = `已记一笔 ¥${(cents / 100).toFixed(2)}`;
+        pill.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { pill.hidden = true; }, 2000);
+      });
+
+      renderCategories();
+      updateDateUI();
+    })();
+  </script>
+
+
+</body></html>

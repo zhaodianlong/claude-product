@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<!--
+    「花瓣累加 · Petal Ledger」交互式查看器。
+    基于 algorithmic-art 技能的 templates/viewer.html 构建：
+    ✓ 保留：整体结构（侧栏 + 画布区）、Anthropic 品牌样式、种子导航、操作区、自包含单文件
+    ✗ 替换：p5.js 算法、参数定义、参数控件
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petal Ledger · 花瓣累加</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Anthropic Brand Colors */
+        :root {
+            --anthropic-dark: #141413;
+            --anthropic-light: #faf9f5;
+            --anthropic-mid-gray: #b0aea5;
+            --anthropic-light-gray: #e8e6dc;
+            --anthropic-orange: #d97757;
+            --anthropic-blue: #6a9bcc;
+            --anthropic-green: #788c5d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--anthropic-light) 0%, #f5f3ee 100%);
+            min-height: 100vh;
+            color: var(--anthropic-dark);
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar h1 {
+            font-family: 'Lora', serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .sidebar .subtitle {
+            color: var(--anthropic-mid-gray);
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        /* Control Sections */
+        .control-section {
+            margin-bottom: 32px;
+        }
+
+        .control-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--anthropic-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-section h3::before {
+            content: '•';
+            color: var(--anthropic-orange);
+            font-weight: bold;
+        }
+
+        /* Seed Controls */
+        .seed-input {
+            width: 100%;
+            background: var(--anthropic-light);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--anthropic-light-gray);
+            text-align: center;
+        }
+
+        .seed-input:focus {
+            outline: none;
+            border-color: var(--anthropic-orange);
+            box-shadow: 0 0 0 2px rgba(217, 119, 87, 0.1);
+            background: white;
+        }
+
+        .seed-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .regen-button {
+            margin-bottom: 0;
+        }
+
+        /* Parameter Controls */
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--anthropic-dark);
+            margin-bottom: 8px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 4px;
+            background: var(--anthropic-light-gray);
+            border-radius: 2px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #c86641;
+        }
+
+        .slider-container input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: var(--anthropic-orange);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        /* Color Pickers */
+        .color-group {
+            margin-bottom: 16px;
+        }
+
+        .color-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+            margin-bottom: 4px;
+        }
+
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker-container input[type="color"] {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+            padding: 0;
+        }
+
+        .color-value {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Buttons */
+        .button {
+            background: var(--anthropic-orange);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .button:hover {
+            background: #c86641;
+            transform: translateY(-1px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button.secondary {
+            background: var(--anthropic-blue);
+        }
+
+        .button.secondary:hover {
+            background: #5a8bb8;
+        }
+
+        .button.tertiary {
+            background: var(--anthropic-green);
+        }
+
+        .button.tertiary:hover {
+            background: #6b7b52;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .button-row .button {
+            flex: 1;
+        }
+
+        /* Canvas Area */
+        .canvas-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        #canvas-container {
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(20, 20, 19, 0.1);
+            background: white;
+        }
+
+        #canvas-container canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Loading State */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--anthropic-mid-gray);
+        }
+
+        /* Responsive - Stack on mobile */
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .canvas-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Control Sidebar -->
+        <div class="sidebar">
+            <h1>Petal Ledger</h1>
+            <div class="subtitle">花瓣累加 · 每一笔日常开销都是一片轻轻落下的花瓣，落进同一阵风里，就成了一场花期。</div>
+
+            <!-- Seed Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Seed</h3>
+                <input type="number" id="seed-input" class="seed-input" value="20261224" onchange="updateSeed()">
+                <div class="seed-controls">
+                    <button class="button secondary" onclick="previousSeed()">← Prev</button>
+                    <button class="button secondary" onclick="nextSeed()">Next →</button>
+                </div>
+                <div class="seed-controls">
+                    <button class="button tertiary regen-button" onclick="randomSeedAndUpdate()">↻ Random</button>
+                    <button class="button secondary" onclick="updateSeed()">Go</button>
+                </div>
+            </div>
+
+            <!-- Parameters Section -->
+            <div class="control-section">
+                <h3>Parameters</h3>
+
+                <!-- 构图 -->
+                <div class="control-group">
+                    <label>Composition · 构图</label>
+                    <div class="button-row">
+                        <button id="comp-wreath" class="button" onclick="setComposition('wreath')">花环 Wreath</button>
+                        <button id="comp-drift" class="button secondary" onclick="setComposition('drift')">风带 Drift</button>
+                    </div>
+                </div>
+
+                <!-- 花环半径（仅花环） -->
+                <div class="control-group" id="ctrl-ringRadius">
+                    <label>Ring Radius · 花环半径</label>
+                    <div class="slider-container">
+                        <input type="range" id="ringRadius" min="0.18" max="0.44" step="0.01" value="0.31" oninput="updateParam('ringRadius', this.value)">
+                        <span class="value-display" id="ringRadius-value">0.31</span>
+                    </div>
+                </div>
+
+                <!-- 环绕速度（仅花环） -->
+                <div class="control-group" id="ctrl-orbit">
+                    <label>Orbit · 环绕速度</label>
+                    <div class="slider-container">
+                        <input type="range" id="orbit" min="0" max="1.2" step="0.02" value="0.55" oninput="updateParam('orbit', this.value)">
+                        <span class="value-display" id="orbit-value">0.55</span>
+                    </div>
+                </div>
+
+                <!-- 花瓣数 = 记录笔数 -->
+                <div class="control-group">
+                    <label>Records · 花瓣数（每片 = 一笔）</label>
+                    <div class="slider-container">
+                        <input type="range" id="petalCount" min="200" max="2400" step="100" value="900" oninput="updateParam('petalCount', this.value)">
+                        <span class="value-display" id="petalCount-value">900</span>
+                    </div>
+                </div>
+
+                <!-- 流场尺度 -->
+                <div class="control-group">
+                    <label>Flow Scale · 流场尺度</label>
+                    <div class="slider-container">
+                        <input type="range" id="flowScale" min="0.001" max="0.008" step="0.0002" value="0.0032" oninput="updateParam('flowScale', this.value)">
+                        <span class="value-display" id="flowScale-value">0.0032</span>
+                    </div>
+                </div>
+
+                <!-- 涡流扰动 -->
+                <div class="control-group">
+                    <label>Turbulence · 涡流扰动</label>
+                    <div class="slider-container">
+                        <input type="range" id="turbulence" min="0" max="1.2" step="0.02" value="0.55" oninput="updateParam('turbulence', this.value)">
+                        <span class="value-display" id="turbulence-value">0.55</span>
+                    </div>
+                </div>
+
+                <!-- 花瓣大小 -->
+                <div class="control-group">
+                    <label>Petal Size · 花瓣大小</label>
+                    <div class="slider-container">
+                        <input type="range" id="petalSize" min="0.5" max="1.6" step="0.05" value="1" oninput="updateParam('petalSize', this.value)">
+                        <span class="value-display" id="petalSize-value">1.00</span>
+                    </div>
+                </div>
+
+                <!-- 拖尾步数 -->
+                <div class="control-group">
+                    <label>Trail Length · 拖尾步数</label>
+                    <div class="slider-container">
+                        <input type="range" id="trailLength" min="20" max="180" step="5" value="90" oninput="updateParam('trailLength', this.value)">
+                        <span class="value-display" id="trailLength-value">90</span>
+                    </div>
+                </div>
+
+                <!-- 柔和度 -->
+                <div class="control-group">
+                    <label>Softness · 柔和度</label>
+                    <div class="slider-container">
+                        <input type="range" id="softness" min="0.3" max="1" step="0.05" value="0.85" oninput="updateParam('softness', this.value)">
+                        <span class="value-display" id="softness-value">0.85</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colors Section -->
+            <div class="control-section">
+                <h3>Colors</h3>
+
+                <!-- Color 1 -->
+                <div class="color-group">
+                    <label>Primary Color · 深粉</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color1" value="#f75588" onchange="updateColor('color1', this.value)">
+                        <span class="color-value" id="color1-value">#f75588</span>
+                    </div>
+                </div>
+
+                <!-- Color 2 -->
+                <div class="color-group">
+                    <label>Secondary Color · 柔粉</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color2" value="#fc7b9d" onchange="updateColor('color2', this.value)">
+                        <span class="color-value" id="color2-value">#fc7b9d</span>
+                    </div>
+                </div>
+
+                <!-- Color 3 -->
+                <div class="color-group">
+                    <label>Pale Color · 浅粉</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="color3" value="#fec6d2" onchange="updateColor('color3', this.value)">
+                        <span class="color-value" id="color3-value">#fec6d2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions Section (ALWAYS KEEP THIS) -->
+            <div class="control-section">
+                <h3>Actions</h3>
+                <div class="button-row">
+                    <button class="button" onclick="regenerate()">Regenerate</button>
+                    <button class="button secondary" onclick="resetParameters()">Reset</button>
+                </div>
+                <button class="button tertiary" style="margin-top: 8px" onclick="downloadPNG()">↓ Download PNG</button>
+            </div>
+        </div>
+
+        <!-- Main Canvas Area -->
+        <div class="canvas-area">
+            <div id="canvas-container">
+                <div class="loading">Initializing generative art...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════
+        // 花瓣累加 · PETAL LEDGER — 参数
+        // ═══════════════════════════════════════════════════════════════════════
+
+        let params = {
+            seed: 20261224,
+            composition: 'wreath',   // 'wreath' 花环 | 'drift' 风带
+            petalCount: 900,         // 花瓣数：每片花瓣 = 账本里的一笔记录
+            ringRadius: 0.31,        // 花环半径（占画面短边的比例，仅花环）
+            orbit: 0.55,             // 环绕速度（仅花环）
+            flowScale: 0.0032,       // 流场（噪声）尺度
+            turbulence: 0.55,        // 涡流扰动
+            petalSize: 1.0,          // 花瓣大小倍率
+            trailLength: 90,         // 拖尾步数
+            softness: 0.85,          // 柔和度（整体透明度倍率）
+            colorPalette: ['#f75588', '#fc7b9d', '#fec6d2']   // 深粉 / 柔粉 / 浅粉
+        };
+
+        // 两种构图各自调好的默认值；切换构图时套用
+        const MODE_DEFAULTS = {
+            wreath: { petalCount: 900, ringRadius: 0.31, orbit: 0.55, flowScale: 0.0032, turbulence: 0.55, petalSize: 1.0, trailLength: 90, softness: 0.85 },
+            drift:  { petalCount: 720, flowScale: 0.0030, turbulence: 0.55, petalSize: 1.0, trailLength: 110, softness: 0.85 }
+        };
+
+        const COMPOSITIONS = {
+            wreath: { width: 1200, height: 900, bg: null },       // 透明底：空状态插画
+            drift:  { width: 1600, height: 520, bg: '#FEE3E8' }   // pink-100 底：概览卡片装饰
+        };
+
+        const FORMAT = { petalCount: 0, ringRadius: 2, orbit: 2, flowScale: 4, turbulence: 2, petalSize: 2, trailLength: 0, softness: 2 };
+
+        let defaultParams = JSON.parse(JSON.stringify(params));
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // P5.JS 生成算法
+        // ═══════════════════════════════════════════════════════════════════════
+
+        let canvasW = 1200, canvasH = 900;
+        let regenTimer = null;
+
+        function setup() {
+            let canvas = createCanvas(1200, 900);
+            canvas.parent('canvas-container');
+            pixelDensity(1);
+            noLoop();
+
+            syncUI();
+            initializeSystem();
+
+            // Remove loading message
+            const loading = document.querySelector('.loading');
+            if (loading) loading.style.display = 'none';
+        }
+
+        function draw() {
+            // 静态作品：所有绘制都在 initializeSystem() 里一次完成
+        }
+
+        function initializeSystem() {
+            const spec = COMPOSITIONS[params.composition];
+            if (width !== spec.width || height !== spec.height) {
+                resizeCanvas(spec.width, spec.height);
+            }
+            canvasW = width;
+            canvasH = height;
+
+            // 1. 固定种子：同一个 seed 永远得到同一幅画
+            randomSeed(params.seed);
+            noiseSeed(params.seed);
+            noiseDetail(3, 0.5);   // 三层八度：大尺度走向 + 小尺度扰动
+
+            // 2. 底色
+            if (spec.bg) background(spec.bg); else clear();
+
+            // 3. 生成每一片花瓣，按由远到近排序后绘制
+            const petals = [];
+            for (let i = 0; i < params.petalCount; i++) petals.push(new Petal(i));
+            petals.sort((a, b) => a.layer - b.layer);
+
+            drawSparkles(0);                 // 星尘：落在花瓣后面
+            for (const p of petals) p.draw();
+            drawSparkles(1);                 // 几颗飘在最前面的星
+        }
+
+        function regenerate() {
+            clearTimeout(regenTimer);
+            initializeSystem();
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // 花瓣：一片花瓣 = 一笔被记下的开销
+        // ═══════════════════════════════════════════════════════════════════════
+
+        class Petal {
+            constructor(index) {
+                this.index = index;
+
+                // 远近层次：幂律偏向远处，近处少而大，画面才有空气感
+                this.layer = Math.pow(random(), 1.7);
+                this.sizeK = 0.70 + random() * 0.65;
+                this.aspect = 0.62 + random() * 0.26;            // 宽长比：有的圆润，有的纤长
+
+                // 三档色：远 → 浅粉，中 → 柔粉，近 → 深粉
+                this.tone = this.layer < 0.50 ? 2 : (this.layer < 0.82 ? 1 : 0);
+                this.alphaMax = [0.62, 0.50, 0.38][this.tone] * (0.78 + random() * 0.44);
+                this.dew = random() < 0.55;                      // 近处花瓣上的露珠
+
+                // 拖尾步数：越近的花瓣走得越久
+                this.steps = Math.max(8, Math.round(params.trailLength * (0.55 + 0.45 * this.layer)));
+
+                const modeScale = params.composition === 'drift' ? 0.72 : 1.0;
+                this.len = lerp(7, 24, Math.pow(this.layer, 1.35)) * this.sizeK * params.petalSize * modeScale;
+                this.rgb = hexToRgb(params.colorPalette[this.tone]);
+
+                this.path = params.composition === 'wreath' ? this.simulateWreath() : this.simulateDrift();
+            }
+
+            // 花环：每片花瓣绕着自己的轨道缓缓旋转，噪声在径向轻轻推挤
+            simulateWreath() {
+                const W = canvasW, H = canvasH;
+                const cx = W / 2, cy = H / 2;
+                const minD = Math.min(W, H);
+                const baseR = params.ringRadius * minD;
+                const R = baseR * (0.86 + random() * 0.28);      // 每片花瓣有自己的轨道半径 → 花环有厚度
+                let theta = random() * TWO_PI;
+                let r = R * (0.94 + random() * 0.12);
+                const fs = params.flowScale;
+                const pts = [{ x: cx + Math.cos(theta) * r, y: cy + Math.sin(theta) * r }];
+
+                for (let i = 0; i < this.steps; i++) {
+                    const p = pts[pts.length - 1];
+                    const dx = p.x - cx, dy = p.y - cy;
+                    const rr = Math.hypot(dx, dy) || 1;
+                    const th = Math.atan2(dy, dx);
+                    // 角速度：内圈快、外圈慢（剪切），拖尾被自然拉开成螺旋的细丝
+                    const omega = params.orbit * 0.012 * (baseR / Math.max(rr, baseR * 0.6)) * (0.55 + 0.85 * this.layer);
+                    // 径向：回归自己的轨道 + 噪声扰动（每层采样的第三维不同，远近的花瓣各吹各的风）
+                    const n = noise(p.x * fs + 100, p.y * fs + 100, 0.4 + this.layer * 1.8) - 0.5;
+                    const newR = rr + (R - rr) * 0.04 + n * params.turbulence * R * 0.06;
+                    const newTh = th + omega;
+                    pts.push({ x: cx + Math.cos(newTh) * newR, y: cy + Math.sin(newTh) * newR });
+                }
+                return pts;
+            }
+
+            // 风带：各向异性的噪声把风分成几股卷曲的流道，花瓣从左侧出发向右上方飘去
+            simulateDrift() {
+                const W = canvasW, H = canvasH;
+                const fs = params.flowScale;
+                let x = W * (0.40 + random() * 0.20);
+                let y = H * (0.06 + random() * 0.88);
+                const endX = W * (0.60 + random() * 0.38);
+                const speed = (3.2 + 3.0 * this.layer) * (0.85 + random() * 0.3);
+                const pts = [{ x, y }];
+
+                for (let i = 0; i < this.steps; i++) {
+                    // 沿风向拉长的噪声：水平方向变化慢、垂直方向变化快 → 形成风道
+                    const n = noise(x * fs * 0.55 + 23.1, y * fs * 1.5 + 41.7, 0.7) - 0.5;
+                    const ang = -0.10 + n * TWO_PI * 1.15 * params.turbulence;
+                    x += Math.cos(ang) * speed;
+                    y += Math.sin(ang) * speed;
+                    pts.push({ x, y });
+                    if (x >= endX || x > W * 0.985 || y < H * 0.03 || y > H * 0.97) break;
+                }
+                return pts;
+            }
+
+            draw() {
+                const [r, g, b] = this.rgb;
+                const pts = this.path;
+                const n = pts.length;
+                const a = Math.min(0.95, this.alphaMax * params.softness);
+
+                // 1. 拖尾：越靠近花瓣越清晰，像被风拉出的细丝
+                if (n > 2) {
+                    const ctx = drawingContext;
+                    ctx.save();
+                    ctx.lineCap = 'round';
+                    const segs = n - 1;
+                    for (let i = 1; i <= segs; i++) {
+                        const t = i / segs;
+                        ctx.strokeStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + (a * Math.pow(t, 1.7) * 0.8).toFixed(3) + ')';
+                        ctx.lineWidth = Math.max(0.6, this.len * 0.09 * (0.45 + 0.55 * t));
+                        ctx.beginPath();
+                        ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+                        ctx.lineTo(pts[i].x, pts[i].y);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                }
+
+                // 2. 花瓣本体：根部在落点，朝行进方向伸展
+                const tip = pts[n - 1];
+                const prev = pts[Math.max(0, n - 4)];
+                const heading = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+                push();
+                translate(tip.x, tip.y);
+                rotate(heading);
+                noStroke();
+
+                // 近处花瓣背后的一层柔光
+                if (this.tone === 0) {
+                    fill(r, g, b, a * 0.20 * 255);
+                    petalShape(this.len * 1.5, this.len * 1.5 * this.aspect);
+                }
+
+                fill(r, g, b, a * 255);
+                petalShape(this.len, this.len * this.aspect);
+
+                // 中脉与露珠：只在近处、够大的花瓣上出现
+                if (this.tone === 0 && this.len > 12) {
+                    stroke(255, 255, 255, 0.30 * Math.min(1, params.softness + 0.15) * 255);
+                    strokeWeight(Math.max(0.8, this.len * 0.045));
+                    line(this.len * 0.18, 0, this.len * 0.66, 0);
+                    noStroke();
+                    if (this.dew) {
+                        fill(255, 255, 255, 0.62 * Math.min(1, params.softness + 0.2) * 255);
+                        ellipse(this.len * 0.56, -this.len * this.aspect * 0.22, this.len * 0.16, this.len * 0.13);
+                    }
+                }
+                pop();
+            }
+        }
+
+        // 花瓣轮廓：根部在 (0,0)，沿 +x 伸展；wid 是整片花瓣的实际最大宽度
+        function petalShape(len, wid) {
+            const hw = wid * 0.625;   // 贝塞尔控制点处的半宽（曲线实际最宽约 0.8 × hw）
+            beginShape();
+            vertex(0, 0);
+            bezierVertex(len * 0.10, -hw, len * 0.96, -hw * 1.08, len, 0);
+            bezierVertex(len * 0.96, hw * 1.08, len * 0.10, hw, 0, 0);
+            endShape(CLOSE);
+        }
+
+        // 星尘：白色的四芒星与深粉的小圆点，稀疏地散在花环与风道之间
+        function drawSparkles(phase) {
+            const isWreath = params.composition === 'wreath';
+            const count = isWreath ? (phase === 0 ? 26 : 8) : (phase === 0 ? 22 : 8);
+            const deep = hexToRgb(params.colorPalette[0]);
+            noStroke();
+            for (let i = 0; i < count; i++) {
+                const white = random() < 0.55;
+                let x, y;
+                if (isWreath) {
+                    const ang = random() * TWO_PI;
+                    const rad = Math.min(canvasW, canvasH) * params.ringRadius * (0.72 + random() * 0.62);
+                    x = canvasW / 2 + Math.cos(ang) * rad;
+                    y = canvasH / 2 + Math.sin(ang) * rad;
+                } else {
+                    x = canvasW * (0.42 + Math.pow(random(), 0.8) * 0.56);
+                    y = canvasH * (0.08 + random() * 0.84);
+                }
+                const s = (white ? 3 + random() * 5 : 1.6 + random() * 2.6) * (phase === 1 ? 1.25 : 1);
+                if (white) {
+                    push();
+                    translate(x, y);
+                    fill(255, 255, 255, (0.82 * params.softness) * 255);
+                    starShape(s);
+                    pop();
+                } else {
+                    fill(deep[0], deep[1], deep[2], (0.5 * params.softness) * 255);
+                    ellipse(x, y, s * 2, s * 2);
+                }
+            }
+        }
+
+        function starShape(s) {
+            beginShape();
+            for (let k = 0; k < 8; k++) {
+                const ang = k * QUARTER_PI - HALF_PI;
+                const rad = (k % 2 === 0) ? s : s * 0.28;
+                vertex(cos(ang) * rad, sin(ang) * rad);
+            }
+            endShape(CLOSE);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // 工具函数
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? [parseInt(result[1], 16), parseInt(result[2], 16), parseInt(result[3], 16)] : [247, 85, 136];
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // UI 控件
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function updateParam(paramName, value) {
+            params[paramName] = parseFloat(value);
+            const disp = document.getElementById(paramName + '-value');
+            if (disp) disp.textContent = params[paramName].toFixed(FORMAT[paramName] || 0);
+            // 拖动滑块时防抖，松手后再重绘
+            clearTimeout(regenTimer);
+            regenTimer = setTimeout(initializeSystem, 70);
+        }
+
+        function updateColor(colorId, value) {
+            const idx = { color1: 0, color2: 1, color3: 2 }[colorId];
+            if (idx === undefined) return;
+            params.colorPalette[idx] = String(value).toLowerCase();
+            document.getElementById(colorId + '-value').textContent = params.colorPalette[idx];
+            regenerate();
+        }
+
+        function setComposition(name) {
+            if (!COMPOSITIONS[name]) return;
+            if (params.composition === name) return;
+            params.composition = name;
+            // 套用该构图调好的默认参数，保证一切换就是最好看的样子
+            for (const k in MODE_DEFAULTS[name]) params[k] = MODE_DEFAULTS[name][k];
+            syncUI();
+            regenerate();
+        }
+
+        function syncUI() {
+            for (const k in FORMAT) {
+                const el = document.getElementById(k), disp = document.getElementById(k + '-value');
+                if (el) el.value = params[k];
+                if (disp) disp.textContent = Number(params[k]).toFixed(FORMAT[k]);
+            }
+            for (let i = 0; i < 3; i++) {
+                const id = 'color' + (i + 1);
+                document.getElementById(id).value = params.colorPalette[i];
+                document.getElementById(id + '-value').textContent = params.colorPalette[i];
+            }
+            document.getElementById('comp-wreath').className = 'button' + (params.composition === 'wreath' ? '' : ' secondary');
+            document.getElementById('comp-drift').className = 'button' + (params.composition === 'drift' ? '' : ' secondary');
+            document.getElementById('ctrl-ringRadius').style.display = params.composition === 'wreath' ? '' : 'none';
+            document.getElementById('ctrl-orbit').style.display = params.composition === 'wreath' ? '' : 'none';
+            updateSeedDisplay();
+        }
+
+        function downloadPNG() {
+            saveCanvas('petal-ledger-' + params.composition + '-seed-' + params.seed, 'png');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // 种子控制（保留自模板）
+        // ═══════════════════════════════════════════════════════════════════════
+
+        function updateSeedDisplay() {
+            document.getElementById('seed-input').value = params.seed;
+        }
+
+        function updateSeed() {
+            let input = document.getElementById('seed-input');
+            let newSeed = parseInt(input.value);
+            if (newSeed && newSeed > 0) {
+                params.seed = newSeed;
+                updateSeedDisplay();
+                regenerate();
+            } else {
+                updateSeedDisplay();
+            }
+        }
+
+        function previousSeed() {
+            params.seed = Math.max(1, params.seed - 1);
+            updateSeedDisplay();
+            regenerate();
+        }
+
+        function nextSeed() {
+            params.seed = params.seed + 1;
+            updateSeedDisplay();
+            regenerate();
+        }
+
+        function randomSeedAndUpdate() {
+            params.seed = Math.floor(Math.random() * 999999) + 1;
+            updateSeedDisplay();
+            regenerate();
+        }
+
+        function resetParameters() {
+            params = JSON.parse(JSON.stringify(defaultParams));
+            clearTimeout(regenTimer);
+            syncUI();
+            regenerate();
+        }
+
+        // Initialize UI on load
+        window.addEventListener('load', function() {
+            updateSeedDisplay();
+        });
+    </script>
+</body>
+</html>
